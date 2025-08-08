@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SwiftLogistics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Font Faces */
+        @font-face {
+            font-family: 'Poppins';
+            src: url('assest/font/Avalon.ttf') format('woff2'),
+                 url('assest/font/Belix.ttf') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.woff2') format('woff2'),
+                 url('fonts/Poppins-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Medium.woff2') format('woff2'),
+                 url('fonts/Poppins-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-SemiBold.woff2') format('woff2'),
+                 url('fonts/Poppins-SemiBold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Bold.woff2') format('woff2'),
+                 url('fonts/Poppins-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Roboto';
+            src: url('fonts/Roboto-Regular.woff2') format('woff2'),
+                 url('fonts/Roboto-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Roboto';
+            src: url('fonts/Roboto-Medium.woff2') format('woff2'),
+                 url('fonts/Roboto-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Roboto';
+            src: url('fonts/Roboto-Bold.woff2') format('woff2'),
+                 url('fonts/Roboto-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Base Styles - Mobile First */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0052cc;
+            --secondary: #ff6b00;
+            --dark: #1a2a3a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light);
+            font-size: 16px;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #003d99;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 82, 204, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-secondary:hover {
+            background: #e05e00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2);
+        }
+        
+        /* Header Styles - Mobile First */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background: rgba(26, 42, 58, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(26, 42, 58, 0.98);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 22px;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 24px;
+        }
+        
+        /* Navigation Menu */
+        nav {
+            position: relative;
+        }
+        
+        nav ul {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--dark), #0d1921);
+            flex-direction: column;
+            padding: 80px 0 30px;
+            transition: var(--transition);
+            list-style: none;
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+        }
+        
+        nav ul.active {
+            right: 0;
+        }
+        
+        nav ul li {
+            margin: 0;
+            position: relative;
+        }
+        
+        nav ul li a {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 15px 30px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a i {
+            margin-right: 15px;
+            font-size: 18px;
+            width: 25px;
+            text-align: center;
+            color: var(--secondary);
+        }
+        
+        nav ul li a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            padding-left: 40px;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 30px;
+            width: calc(100% - 60px);
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        nav ul li:last-child a::after {
+            display: none;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1002;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Close Button for Mobile Menu */
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 1003;
+        }
+        
+        .close-menu:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        /* Menu Overlay */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            padding: 20px 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .search-form {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 5px;
+            transition: var(--transition);
+        }
+        
+        .search-form:focus-within {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.5);
+        }
+        
+        .search-form input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .search-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .search-form button {
+            background: var(--secondary);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .search-form button:hover {
+            background: #e05e00;
+            transform: scale(1.05);
+        }
+        
+        /* Social Links in Menu */
+        .menu-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .menu-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .menu-social a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        /* Contact Hero Section */
+        .contact-hero {
+            height: 60vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding-top: 70px;
+            background: linear-gradient(rgba(0, 82, 204, 0.8), rgba(0, 82, 204, 0.8)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .contact-hero-content {
+            max-width: 100%;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .contact-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .contact-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Contact Information Section */
+        .contact-info {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .info-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+        
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .info-card p {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .info-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .info-card a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Contact Form Section */
+        .contact-form-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .form-title p {
+            color: var(--gray);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.2);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+        
+        .map-container {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 400px;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .map-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+        
+        .map-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .map-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background: var(--light);
+        }
+        
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 20px;
+        }
+        
+        .faq-answer p {
+            padding: 20px 0;
+            color: var(--gray);
+            border-top: 1px solid #eee;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 60px 0;
+            background: linear-gradient(rgba(26, 42, 58, 0.9), rgba(26, 42, 58, 0.9)), url('https://images.unsplash.com/photo-1462899006636-339e08d1844e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 100%;
+            margin: 0 auto 30px;
+            font-size: 1rem;
+        }
+        
+        /* Footer - Mobile First */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .footer-col .contact-info {
+            color: #ddd;
+        }
+        
+        .footer-col .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-col .contact-info i {
+            margin-right: 10px;
+            color: var(--secondary);
+            width: 20px;
+            margin-top: 3px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Tablet Styles */
+        @media (min-width: 768px) {
+            .btn {
+                width: auto;
+                margin-right: 15px;
+                margin-bottom: 0;
+            }
+            
+            .btn-primary {
+                margin-right: 15px;
+            }
+            
+            .contact-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-group.full-width {
+                grid-column: span 2;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Desktop Styles */
+        @media (min-width: 992px) {
+            .logo h1 {
+                font-size: 28px;
+            }
+            
+            .logo-icon {
+                font-size: 32px;
+            }
+            
+            nav ul {
+                position: static;
+                width: auto;
+                height: auto;
+                background: transparent;
+                flex-direction: row;
+                padding-top: 0;
+                box-shadow: none;
+                max-width: none;
+            }
+            
+            nav ul li {
+                margin-left: 30px;
+                margin: 0 0 0 30px;
+            }
+            
+            nav ul li a {
+                color: white;
+                padding: 0;
+                font-size: 16px;
+            }
+            
+            nav ul li a i {
+                display: none;
+            }
+            
+            nav ul li a:hover {
+                background: none;
+                padding-left: 0;
+            }
+            
+            nav ul li a::after {
+                display: none;
+            }
+            
+            nav ul li a::before {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: var(--secondary);
+                transition: var(--transition);
+            }
+            
+            nav ul li a:hover::before {
+                width: 100%;
+            }
+            
+            .search-container,
+            .menu-social,
+            .close-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .contact-hero {
+                height: 70vh;
+            }
+            
+            .contact-hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title p {
+                font-size: 1.1rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .map-container {
+                height: 500px;
+            }
+            
+            .cta h2 {
+                font-size: 3rem;
+            }
+            
+            .cta p {
+                max-width: 700px;
+                font-size: 1.2rem;
+                margin: 0 auto 30px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-shipping-fast logo-icon"></i>
+                <h1>SwiftLogistics</h1>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <button class="close-menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="services.html"><i class="fas fa-truck"></i> Services</a></li>
+                    <li><a href="coverage.html"><i class="fas fa-globe"></i> Coverage</a></li>
+                    <li><a href="about-us.html"><i class="fas fa-users"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                    <div class="search-container">
+                        <form class="search-form">
+                            <input type="text" placeholder="Search...">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+                    <div class="menu-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </ul>
+            </nav>
+        </div>
+        <div class="menu-overlay"></div>
+    </header>
+    
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content">
+                <h1>Contact Us</h1>
+                <p>Have questions or need logistics solutions? Our team is ready to help. Reach out to us through any of the channels below.</p>
+                <a href="#contact-form" class="btn btn-primary">Send Message</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Information Section -->
+    <section class="contact-info">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Headquarters</h3>
+                    <p>123 Logistics Center</p>
+                    <p>New York, NY 10001</p>
+                    <p>United States</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone</h3>
+                    <p>+1 (800) 555-1234</p>
+                    <p>Mon-Fri: 8:00 AM - 6:00 PM</p>
+                    <p>24/7 Emergency Support</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:info@swiftlogistics.com">info@swiftlogistics.com</a></p>
+                    <p><a href="mailto:support@swiftlogistics.com">support@swiftlogistics.com</a></p>
+                    <p><a href="mailto:careers@swiftlogistics.com">careers@swiftlogistics.com</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Business Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                    <p>Saturday: 9:00 AM - 2:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form Section -->
+    <section class="contact-form-section" id="contact-form">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-title">
+                    <h2>Send Us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+                </div>
+                <form id="contactForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interest</label>
+                            <select id="service" name="service">
+                                <option value="">Select a Service</option>
+                                <option value="air-freight">Air Freight</option>
+                                <option value="ocean-freight">Ocean Freight</option>
+                                <option value="ground-transport">Ground Transport</option>
+                                <option value="warehousing">Warehousing</option>
+                                <option value="supply-chain">Supply Chain Solutions</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your logistics needs..." required></textarea>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Find Us</h2>
+                <p>Visit our headquarters or locate our offices worldwide</p>
+            </div>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="map-content">
+                        <h3>Interactive Map</h3>
+                        <p>Explore our global network of offices and facilities</p>
+                        <a href="#" class="btn btn-primary">View Full Map</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our services</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What services does SwiftLogistics offer?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>SwiftLogistics offers a comprehensive range of logistics services including air freight, ocean freight, ground transportation, warehousing, supply chain solutions, and customs brokerage. We provide end-to-end logistics solutions tailored to your business needs.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How can I track my shipment?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can track your shipment using our online tracking system on our website. Simply enter your tracking number to get real-time updates on your shipment's status and location. You can also opt for email or SMS notifications for automatic updates.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What areas do you serve?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>SwiftLogistics operates in over 150 countries worldwide with a network of 40+ offices and numerous strategic partnerships. We provide comprehensive coverage across North America, Europe, Asia Pacific, Latin America, and the Middle East & Africa.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I get a quote for shipping services?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can request a quote by filling out our contact form, calling our customer service team, or emailing us with your shipment details. Please provide information about your cargo, origin, destination, and preferred timeline to receive an accurate quote.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept various payment methods including bank transfers, credit cards, and electronic payments. For regular clients, we also offer credit terms subject to approval. Our accounting team can work with you to determine the best payment solution for your business.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Let SwiftLogistics handle your logistics needs. Contact us today for a customized solution.</p>
+            <a href="#contact-form" class="btn btn-primary">Get a Quote</a>
+            <a href="tel:+18005551234" class="btn btn-secondary">Call Now</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>SwiftLogistics</h3>
+                    <p>Delivering excellence in global logistics since 2005. We provide comprehensive supply chain solutions tailored to your business needs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="coverage.html">Coverage</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="services.html#air-freight">Air Freight</a></li>
+                        <li><a href="services.html#ocean-freight">Ocean Freight</a></li>
+                        <li><a href="services.html#ground-transport">Ground Transport</a></li>
+                        <li><a href="services.html#warehousing">Warehousing</a></li>
+                        <li><a href="#">Supply Chain Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Logistics Center, New York, NY 10001</p>
+                        <p><i class="fas fa-phone"></i> +1 (800) 555-1234</p>
+                        <p><i class="fas fa-envelope"></i> info@swiftlogistics.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SwiftLogistics. All rights reserved. | Designed with <i class="fas fa-heart"></i> for global commerce</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        const closeMenuBtn = document.querySelector('.close-menu');
+        const menuOverlay = document.querySelector('.menu-overlay');
+        
+        function openMenu() {
+            navMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMenu() {
+            navMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        closeMenu();
+                    }
+                }
+            });
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const firstName = formData.get('firstName');
+                const lastName = formData.get('lastName');
+                const email = formData.get('email');
+                const message = formData.get('message');
+                
+                if (firstName && lastName && email && message) {
+                    // Create success notification
+                    const successNotification = document.createElement('div');
+                    successNotification.style.position = 'fixed';
+                    successNotification.style.top = '20px';
+                    successNotification.style.right = '20px';
+                    successNotification.style.backgroundColor = '#28a745';
+                    successNotification.style.color = 'white';
+                    successNotification.style.padding = '15px 20px';
+                    successNotification.style.borderRadius = '5px';
+                    successNotification.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                    successNotification.style.zIndex = '10000';
+                    successNotification.style.maxWidth = '300px';
+                    successNotification.innerHTML = `<strong>Success!</strong> Your message has been sent. We'll get back to you soon.`;
+                    
+                    document.body.appendChild(successNotification);
+                    
+                    // Remove notification after 5 seconds
+                    setTimeout(() => {
+                        successNotification.style.opacity = '0';
+                        successNotification.style.transition = 'opacity 0.5s ease';
+                        setTimeout(() => {
+                            document.body.removeChild(successNotification);
+                        }, 500);
+                    }, 5000);
+                    
+                    // Reset form
+                    this.reset();
+                } else {
+                    // Create error notification
+                    const errorNotification = document.createElement('div');
+                    errorNotification.style.position = 'fixed';
+                    errorNotification.style.top = '20px';
+                    errorNotification.style.right = '20px';
+                    errorNotification.style.backgroundColor = '#dc3545';
+                    errorNotification.style.color = 'white';
+                    errorNotification.style.padding = '15px 20px';
+                    errorNotification.style.borderRadius = '5px';
+                    errorNotification.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                    errorNotification.style.zIndex = '10000';
+                    errorNotification.style.maxWidth = '300px';
+                    errorNotification.innerHTML = `<strong>Error!</strong> Please fill in all required fields.`;
+                    
+                    document.body.appendChild(errorNotification);
+                    
+                    // Remove notification after 5 seconds
+                    setTimeout(() => {
+                        errorNotification.style.opacity = '0';
+                        errorNotification.style.transition = 'opacity 0.5s ease';
+                        setTimeout(() => {
+                            document.body.removeChild(errorNotification);
+                        }, 500);
+                    }, 5000);
+                }
+            });
+        }
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Toggle active class
+                item.classList.toggle('active');
+                
+                // Close other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Search form submission
+        const searchForm = document.querySelector('.search-form');
+        if (searchForm) {
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const searchQuery = this.querySelector('input').value;
+                if (searchQuery) {
+                    // Create search notification
+                    const searchNotification = document.createElement('div');
+                    searchNotification.style.position = 'fixed';
+                    searchNotification.style.top = '20px';
+                    searchNotification.style.right = '20px';
+                    searchNotification.style.backgroundColor = '#0052cc';
+                    searchNotification.style.color = 'white';
+                    searchNotification.style.padding = '15px 20px';
+                    searchNotification.style.borderRadius = '5px';
+                    searchNotification.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                    searchNotification.style.zIndex = '10000';
+                    searchNotification.style.maxWidth = '300px';
+                    searchNotification.innerHTML = `<strong>Searching for:</strong> ${searchQuery}`;
+                    
+                    document.body.appendChild(searchNotification);
+                    
+                    // Remove notification after 3 seconds
+                    setTimeout(() => {
+                        searchNotification.style.opacity = '0';
+                        searchNotification.style.transition = 'opacity 0.5s ease';
+                        setTimeout(() => {
+                            document.body.removeChild(searchNotification);
+                        }, 500);
+                    }, 3000);
+                    
+                    this.reset();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
