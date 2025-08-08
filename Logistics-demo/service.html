@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SwiftLogistics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Font Faces */
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.woff2') format('woff2'),
+                 url('fonts/Poppins-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Medium.woff2') format('woff2'),
+                 url('fonts/Poppins-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-SemiBold.woff2') format('woff2'),
+                 url('fonts/Poppins-SemiBold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Bold.woff2') format('woff2'),
+                 url('fonts/Poppins-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Roboto';
+            src: url('fonts/Roboto-Regular.woff2') format('woff2'),
+                 url('fonts/Roboto-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Roboto';
+            src: url('fonts/Roboto-Medium.woff2') format('woff2'),
+                 url('fonts/Roboto-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Roboto';
+            src: url('fonts/Roboto-Bold.woff2') format('woff2'),
+                 url('fonts/Roboto-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Base Styles - Mobile First */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0052cc;
+            --secondary: #ff6b00;
+            --dark: #1a2a3a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light);
+            font-size: 16px;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #003d99;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 82, 204, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-secondary:hover {
+            background: #e05e00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2);
+        }
+        
+        /* Header Styles - Mobile First */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background: rgba(26, 42, 58, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(26, 42, 58, 0.98);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 22px;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 24px;
+        }
+        
+        /* Navigation Menu */
+        nav {
+            position: relative;
+        }
+        
+        nav ul {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--dark), #0d1921);
+            flex-direction: column;
+            padding: 80px 0 30px;
+            transition: var(--transition);
+            list-style: none;
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+        }
+        
+        nav ul.active {
+            right: 0;
+        }
+        
+        nav ul li {
+            margin: 0;
+            position: relative;
+        }
+        
+        nav ul li a {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 15px 30px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a i {
+            margin-right: 15px;
+            font-size: 18px;
+            width: 25px;
+            text-align: center;
+            color: var(--secondary);
+        }
+        
+        nav ul li a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            padding-left: 40px;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 30px;
+            width: calc(100% - 60px);
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        nav ul li:last-child a::after {
+            display: none;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1002;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Close Button for Mobile Menu */
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 1003;
+        }
+        
+        .close-menu:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        /* Menu Overlay */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            padding: 20px 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .search-form {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 5px;
+            transition: var(--transition);
+        }
+        
+        .search-form:focus-within {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.5);
+        }
+        
+        .search-form input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .search-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .search-form button {
+            background: var(--secondary);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .search-form button:hover {
+            background: #e05e00;
+            transform: scale(1.05);
+        }
+        
+        /* Social Links in Menu */
+        .menu-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .menu-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .menu-social a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        /* Services Hero Section */
+        .services-hero {
+            height: 60vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding-top: 70px;
+            background: linear-gradient(rgba(0, 82, 204, 0.8), rgba(0, 82, 204, 0.8)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .services-hero-content {
+            max-width: 100%;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .services-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .services-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Services Navigation */
+        .services-nav {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+        
+        .services-nav-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 20px;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        .services-nav-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        .service-nav-item {
+            flex: 0 0 auto;
+            padding: 10px 20px;
+            margin-right: 10px;
+            border-radius: 30px;
+            background: var(--light);
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .service-nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .service-nav-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Service Details Section */
+        .service-details {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .service-detail-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .service-detail-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .service-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .service-icon-large {
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .service-header h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .service-header p {
+            color: var(--gray);
+            max-width: 700px;
+            font-size: 1.1rem;
+        }
+        
+        .service-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            color: var(--secondary);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .feature-item p {
+            color: var(--gray);
+        }
+        
+        .service-process {
+            background: var(--light);
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .service-process h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 30px;
+            background: var(--primary);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .step-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .step-description {
+            color: var(--gray);
+        }
+        
+        .service-benefits {
+            background: linear-gradient(135deg, var(--primary), #003d99);
+            padding: 40px 20px;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .service-benefits h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .benefit-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .benefit-content h4 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .benefit-content p {
+            opacity: 0.9;
+        }
+        
+        .service-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .service-cta p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: rgba(0, 82, 204, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 60px 0;
+            background: linear-gradient(rgba(26, 42, 58, 0.9), rgba(26, 42, 58, 0.9)), url('https://images.unsplash.com/photo-1462899006636-339e08d1844e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 100%;
+            margin: 0 auto 30px;
+            font-size: 1rem;
+        }
+        
+        /* Footer - Mobile First */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .footer-col .contact-info {
+            color: #ddd;
+        }
+        
+        .footer-col .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-col .contact-info i {
+            margin-right: 10px;
+            color: var(--secondary);
+            width: 20px;
+            margin-top: 3px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Tablet Styles */
+        @media (min-width: 768px) {
+            .btn {
+                width: auto;
+                margin-right: 15px;
+                margin-bottom: 0;
+            }
+            
+            .btn-primary {
+                margin-right: 15px;
+            }
+            
+            .services-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .service-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-steps {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .process-step {
+                width: 22%;
+                margin-bottom: 0;
+            }
+            
+            .process-step:not(:last-child)::after {
+                top: 25px;
+                left: calc(100% + 15px);
+                transform: translateY(-50%);
+                width: 30px;
+                height: 2px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Desktop Styles */
+        @media (min-width: 992px) {
+            .logo h1 {
+                font-size: 28px;
+            }
+            
+            .logo-icon {
+                font-size: 32px;
+            }
+            
+            nav ul {
+                position: static;
+                width: auto;
+                height: auto;
+                background: transparent;
+                flex-direction: row;
+                padding-top: 0;
+                box-shadow: none;
+                max-width: none;
+            }
+            
+            nav ul li {
+                margin-left: 30px;
+                margin: 0 0 0 30px;
+            }
+            
+            nav ul li a {
+                color: white;
+                padding: 0;
+                font-size: 16px;
+            }
+            
+            nav ul li a i {
+                display: none;
+            }
+            
+            nav ul li a:hover {
+                background: none;
+                padding-left: 0;
+            }
+            
+            nav ul li a::after {
+                display: none;
+            }
+            
+            nav ul li a::before {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: var(--secondary);
+                transition: var(--transition);
+            }
+            
+            nav ul li a:hover::before {
+                width: 100%;
+            }
+            
+            .search-container,
+            .menu-social,
+            .close-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .services-hero {
+                height: 70vh;
+            }
+            
+            .services-hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .services-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .service-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .service-header p {
+                font-size: 1.2rem;
+            }
+            
+            .service-features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .benefits-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .cta h2 {
+                font-size: 3rem;
+            }
+            
+            .cta p {
+                max-width: 700px;
+                font-size: 1.2rem;
+                margin: 0 auto 30px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-shipping-fast logo-icon"></i>
+                <h1>SwiftLogistics</h1>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <button class="close-menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="service.html"><i class="fas fa-truck"></i> Services</a></li>
+                    <li><a href="coverage.html"><i class="fas fa-globe"></i> Coverage</a></li>
+                    <li><a href="about-us.html"><i class="fas fa-users"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                    <div class="search-container">
+                        <form class="search-form">
+                            <input type="text" placeholder="Search...">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+                    <div class="menu-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </ul>
+            </nav>
+        </div>
+        <div class="menu-overlay"></div>
+    </header>
+    
+    <!-- Services Hero Section -->
+    <section class="services-hero">
+        <div class="container">
+            <div class="services-hero-content">
+                <h1>Our Logistics Services</h1>
+                <p>Comprehensive supply chain solutions tailored to your business needs. From transportation to warehousing, we deliver excellence at every step.</p>
+                <a href="#ocean-freight" class="btn btn-primary">Explore Services</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Navigation -->
+    <div class="services-nav">
+        <div class="container">
+            <div class="services-nav-container">
+                <div class="service-nav-item active" data-service="ocean-freight">Ocean Freight</div>
+                <div class="service-nav-item" data-service="air-freight">Air Freight</div>
+                <div class="service-nav-item" data-service="ground-transport">Ground Transport</div>
+                <div class="service-nav-item" data-service="warehousing">Warehousing</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Service Details Section -->
+    <section class="service-details">
+        <div class="container">
+            <!-- Ocean Freight -->
+            <div class="service-detail-section active" id="ocean-freight">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h2>Ocean Freight</h2>
+                    <p>Cost-effective shipping solutions for all your cargo needs with global coverage and reliable schedules.</p>
+                </div>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h3>Global Coverage</h3>
+                        <p>Our extensive network covers all major ports worldwide, ensuring your cargo reaches any destination efficiently.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Cost-Effective</h3>
+                        <p>Optimize your shipping costs with our competitive rates and volume discounts for large shipments.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3>Flexible Options</h3>
+                        <p>Choose from FCL, LCL, and specialized container options to match your specific shipping requirements.</p>
+                    </div>
+                </div>
+                
+                <div class="service-process">
+                    <h3>Our Ocean Freight Process</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Consultation</div>
+                            <div class="step-description">We analyze your shipping needs and recommend the best ocean freight solution.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Documentation</div>
+                            <div class="step-description">Our experts handle all necessary paperwork and customs documentation.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Shipping</div>
+                            <div class="step-description">Your cargo is loaded and shipped with real-time tracking throughout the journey.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Delivery</div>
+                            <div class="step-description">We ensure timely delivery and handle final customs clearance at destination.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-benefits">
+                    <h3>Benefits of Ocean Freight</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Eco-Friendly</h4>
+                                <p>Lower carbon footprint compared to air freight, making it a more sustainable choice.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>High Capacity</h4>
+                                <p>Ability to ship large volumes and oversized cargo that cannot be transported by air.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Reliable Schedules</h4>
+                                <p>Regular departures and established routes ensure predictable delivery timelines.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-cta">
+                    <p>Ready to ship your cargo by sea? Get a customized quote for your ocean freight needs.</p>
+                    <a href="#" class="btn btn-primary">Get a Quote</a>
+                    <a href="#" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+            
+            <!-- Air Freight -->
+            <div class="service-detail-section" id="air-freight">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h2>Air Freight</h2>
+                    <p>Fast and secure air transportation for time-sensitive shipments with real-time tracking.</p>
+                </div>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Speed & Efficiency</h3>
+                        <p>Expedited delivery times for urgent shipments, with the fastest transit options available.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Enhanced Security</h3>
+                        <p>Stringent security protocols and specialized handling for high-value and sensitive cargo.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Global Reach</h3>
+                        <p>Access to major airports worldwide with connections to even the most remote destinations.</p>
+                    </div>
+                </div>
+                
+                <div class="service-process">
+                    <h3>Our Air Freight Process</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Assessment</div>
+                            <div class="step-description">We evaluate your shipment requirements and timeline to determine the best air freight solution.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Booking</div>
+                            <div class="step-description">We secure space on the most suitable flight and handle all necessary arrangements.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Transit</div>
+                            <div class="step-description">Your shipment is transported with real-time monitoring and priority handling.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Clearance & Delivery</div>
+                            <div class="step-description">We expedite customs clearance and ensure prompt final delivery to your destination.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-benefits">
+                    <h3>Benefits of Air Freight</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Fastest Transit</h4>
+                                <p>Reduce delivery time from weeks to days, ideal for time-sensitive shipments.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Reliable Schedules</h4>
+                                <p>Frequent departures and minimal delays ensure predictable delivery times.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Enhanced Security</h4>
+                                <p>Reduced risk of damage or theft with shorter transit times and secure handling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-cta">
+                    <p>Need your shipment delivered fast? Get an instant quote for our air freight services.</p>
+                    <a href="#" class="btn btn-primary">Get a Quote</a>
+                    <a href="#" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+            
+            <!-- Ground Transport -->
+            <div class="service-detail-section" id="ground-transport">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h2>Ground Transport</h2>
+                    <p>Efficient road transportation with temperature-controlled options and specialized handling.</p>
+                </div>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <h3>Temperature Control</h3>
+                        <p>Refrigerated and climate-controlled options for perishable goods and sensitive products.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h3>Flexible Routing</h3>
+                        <p>Customized routes and schedules to meet your specific delivery requirements.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Specialized Equipment</h3>
+                        <p>Access to a diverse fleet including flatbeds, tankers, and specialized vehicles.</p>
+                    </div>
+                </div>
+                
+                <div class="service-process">
+                    <h3>Our Ground Transport Process</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Planning</div>
+                            <div class="step-description">We design the optimal route and select the right equipment for your shipment.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Loading</div>
+                            <div class="step-description">Professional loading and securement to ensure cargo safety during transit.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Transportation</div>
+                            <div class="step-description">Real-time tracking and monitoring throughout the journey with regular updates.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Delivery</div>
+                            <div class="step-description">Timely arrival with professional unloading and delivery confirmation.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-benefits">
+                    <h3>Benefits of Ground Transport</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Door-to-Door Service</h4>
+                                <p>Direct delivery from origin to destination without intermediate handling.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Cost-Effective</h4>
+                                <p>Competitive rates for regional and national shipments with flexible pricing options.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Customizable Solutions</h4>
+                                <p>Tailored services to meet specific requirements including expedited and specialized transport.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-cta">
+                    <p>Looking for reliable ground transportation? Get a customized quote for your shipment.</p>
+                    <a href="#" class="btn btn-primary">Get a Quote</a>
+                    <a href="#" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+            
+            <!-- Warehousing -->
+            <div class="service-detail-section" id="warehousing">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h2>Warehousing</h2>
+                    <p>Secure storage solutions with inventory management and distribution services.</p>
+                </div>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Secure Facilities</h3>
+                        <p>State-of-the-art security systems and climate-controlled environments for all storage needs.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>Inventory Management</h3>
+                        <p>Advanced tracking systems with real-time inventory updates and reporting capabilities.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <h3>Value-Added Services</h3>
+                        <p>Pick and pack, labeling, kitting, and other customized services to streamline your operations.</p>
+                    </div>
+                </div>
+                
+                <div class="service-process">
+                    <h3>Our Warehousing Process</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Receiving</div>
+                            <div class="step-description">We receive and inspect your inventory, ensuring accuracy and quality upon arrival.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Storage</div>
+                            <div class="step-description">Items are stored in optimal conditions with efficient space utilization and organization.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Management</div>
+                            <div class="step-description">Continuous monitoring and management of inventory with real-time tracking and reporting.</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Distribution</div>
+                            <div class="step-description">Efficient order fulfillment and distribution to your customers or retail locations.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-benefits">
+                    <h3>Benefits of Warehousing</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Scalability</h4>
+                                <p>Flexible storage solutions that grow with your business needs and seasonal fluctuations.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Cost Efficiency</h4>
+                                <p>Reduce overhead costs with shared resources and optimized inventory management.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Strategic Locations</h4>
+                                <p>Access to strategically located facilities near major transportation hubs and markets.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-cta">
+                    <p>Need storage and distribution solutions? Get a customized warehousing plan for your business.</p>
+                    <a href="#" class="btn btn-primary">Get a Quote</a>
+                    <a href="#" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Hear from businesses that trust us with their logistics needs</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>SwiftLogistics has transformed our supply chain. Their real-time tracking system gives us complete visibility, and their delivery reliability is unmatched.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Michael Johnson</h4>
+                            <p>Operations Director, TechGlobal Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>We've been using their warehousing and distribution services for 3 years. The efficiency and cost savings have been significant for our e-commerce business.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SR</div>
+                        <div class="author-info">
+                            <h4>Sarah Roberts</h4>
+                            <p>CEO, FashionHub</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>Their air freight service saved us during a critical production shortage. The shipment arrived 2 days ahead of schedule. Highly recommended!</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DT</div>
+                        <div class="author-info">
+                            <h4>David Thompson</h4>
+                            <p>Supply Chain Manager, AutoParts Ltd.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Streamline Your Logistics?</h2>
+            <p>Get a customized logistics solution for your business. Our experts will analyze your needs and provide the most efficient and cost-effective options.</p>
+            <a href="#" class="btn btn-primary">Request a Quote</a>
+            <a href="#" class="btn btn-secondary">Contact Us</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>SwiftLogistics</h3>
+                    <p>Delivering excellence in global logistics since 2005. We provide comprehensive supply chain solutions tailored to your business needs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="coverage.html">Coverage Map</a></li>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#air-freight">Air Freight</a></li>
+                        <li><a href="#ocean-freight">Ocean Freight</a></li>
+                        <li><a href="#ground-transport">Ground Transport</a></li>
+                        <li><a href="#warehousing">Warehousing</a></li>
+                        <li><a href="#">Supply Chain Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Logistics Center, New York, NY 10001</p>
+                        <p><i class="fas fa-phone"></i> +1 (800) 555-1234</p>
+                        <p><i class="fas fa-envelope"></i> info@swiftlogistics.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SwiftLogistics. All rights reserved. | Designed with <i class="fas fa-heart"></i> for global commerce</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        const closeMenuBtn = document.querySelector('.close-menu');
+        const menuOverlay = document.querySelector('.menu-overlay');
+        
+        function openMenu() {
+            navMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMenu() {
+            navMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        closeMenu();
+                    }
+                }
+            });
+        });
+        
+        // Service navigation
+        const serviceNavItems = document.querySelectorAll('.service-nav-item');
+        const serviceSections = document.querySelectorAll('.service-detail-section');
+        
+        serviceNavItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items and sections
+                serviceNavItems.forEach(navItem => navItem.classList.remove('active'));
+                serviceSections.forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked nav item
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const serviceId = this.getAttribute('data-service');
+                document.getElementById(serviceId).classList.add('active');
+                
+                // Scroll to top of service details
+                document.querySelector('.service-details').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Search form submission
+        const searchForm = document.querySelector('.search-form');
+        if (searchForm) {
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const searchQuery = this.querySelector('input').value;
+                if (searchQuery) {
+                    // Create search notification
+                    const searchNotification = document.createElement('div');
+                    searchNotification.style.position = 'fixed';
+                    searchNotification.style.top = '20px';
+                    searchNotification.style.right = '20px';
+                    searchNotification.style.backgroundColor = '#0052cc';
+                    searchNotification.style.color = 'white';
+                    searchNotification.style.padding = '15px 20px';
+                    searchNotification.style.borderRadius = '5px';
+                    searchNotification.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                    searchNotification.style.zIndex = '10000';
+                    searchNotification.style.maxWidth = '300px';
+                    searchNotification.innerHTML = `<strong>Searching for:</strong> ${searchQuery}`;
+                    
+                    document.body.appendChild(searchNotification);
+                    
+                    // Remove notification after 3 seconds
+                    setTimeout(() => {
+                        searchNotification.style.opacity = '0';
+                        searchNotification.style.transition = 'opacity 0.5s ease';
+                        setTimeout(() => {
+                            document.body.removeChild(searchNotification);
+                        }, 500);
+                    }, 3000);
+                    
+                    this.reset();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
